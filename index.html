@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Fun Zone! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: background-color 0.5s ease;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            animation: slideInDown 0.8s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .emoji {
+            display: inline-block;
+            font-size: 2em;
+            margin: 0 10px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tagline {
+            font-size: 1.5em;
+            color: #fff;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            min-height: 50px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(-1px);
+        }
+
+        .floating-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        .circle {
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+
+        .quote-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            color: #fff;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #ffeb3b;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes" id="floatingShapes"></div>
+
+    <div class="container">
+        <h1>
+            Welcome to<br>
+            <span class="emoji" id="emoji">🚀</span>
+            Fun Zone
+            <span class="emoji" id="emoji2">✨</span>
+        </h1>
+
+        <div class="tagline" id="tagline">
+            Click to discover something amazing!
+        </div>
+
+        <div class="quote-box" id="quoteBox">
+            Ready to have some fun? Let's go! 🎉
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="changeQuote()">💬 Get Inspired</button>
+            <button class="btn-secondary" onclick="changeBackground()">🎨 Change Colors</button>
+            <button class="btn-primary" onclick="celebrate()">🎆 Celebrate!</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number" id="clickCount">0</div>
+                <div class="stat-label">Clicks</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="vibeCount">100%</div>
+                <div class="stat-label">Vibes</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="funFactor">∞</div>
+                <div class="stat-label">Fun Factor</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            "The only way to do great work is to love what you do. - Steve Jobs",
+            "Innovation distinguishes between a leader and a follower. - Steve Jobs",
+            "Life is what happens when you're busy making other plans. - John Lennon",
+            "The future belongs to those who believe in the beauty of their dreams. - Eleanor Roosevelt",
+            "It is during our darkest moments that we must focus to see the light. - Aristotle",
+            "The way to get started is to quit talking and begin doing. - Walt Disney",
+            "Don't watch the clock; do what it does. Keep going! - Sam Levenson",
+            "The only impossible journey is the one you never begin. - Tony Robbins",
+            "You miss 100% of the shots you don't take. - Wayne Gretzky",
+            "Success is not final, failure is not fatal. - Winston Churchill",
+            "Believe you can and you're halfway there. - Theodore Roosevelt",
+            "Life is 10% what happens to you and 90% how you react to it. - Charles R. Swindoll"
+        ];
+
+        const colors = [
+            'linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab)',
+            'linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe)',
+            'linear-gradient(-45deg, #fa709a, #fee140, #30b56c, #1d3557)',
+            'linear-gradient(-45deg, #a8edea, #fed6e3, #ff9a56, #ffb3ba)',
+            'linear-gradient(-45deg, #ff0844, #ff8c00, #40e0d0, #ff1493)',
+            'linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe)'
+        ];
+
+        const emojis = ['🚀', '🎯', '⚡', '🌟', '💎', '🔥', '🎪', '🎭', '🎨', '🌈'];
+        const taglines = [
+            'Click to discover something amazing!',
+            'Let\'s make this fun! 🎉',
+            'You\'re awesome! Keep clicking! 💪',
+            'Magic happens here ✨',
+            'Ready for an adventure? 🏔️',
+            'Spread the joy! 😄',
+            'This is just the beginning! 🚀',
+            'Life is fun when you enjoy it! 🎪'
+        ];
+
+        let clickCount = 0;
+
+        function changeQuote() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            const quoteBox = document.getElementById('quoteBox');
+            quoteBox.style.animation = 'none';
+            setTimeout(() => {
+                quoteBox.textContent = randomQuote;
+                quoteBox.style.animation = 'slideInDown 0.5s ease';
+            }, 10);
+            incrementClickCount();
+        }
+
+        function changeBackground() {
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.background = randomColor;
+            document.body.style.backgroundSize = '400% 400%';
+            document.body.style.animation = 'gradient 15s ease infinite';
+            
+            const emoji1 = document.getElementById('emoji');
+            const emoji2 = document.getElementById('emoji2');
+            emoji1.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji2.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            incrementClickCount();
+        }
+
+        function changeTagline() {
+            const randomTagline = taglines[Math.floor(Math.random() * taglines.length)];
+            document.getElementById('tagline').textContent = randomTagline;
+        }
+
+        function incrementClickCount() {
+            clickCount++;
+            document.getElementById('clickCount').textContent = clickCount;
+            
+            // Update vibes
+            const vibes = Math.min(100 + clickCount * 5, 9999);
+            document.getElementById('vibeCount').textContent = vibes + '%';
+            
+            changeTagline();
+            createParticles();
+        }
+
+        function celebrate() {
+            const container = document.querySelector('.container');
+            container.style.animation = 'none';
+            setTimeout(() => {
+                container.style.animation = 'bounce 0.6s ease';
+            }, 10);
+            
+            // Trigger confetti
+            for (let i = 0; i < 30; i++) {
+                createConfetti();
+            }
+            
+            incrementClickCount();
+        }
+
+        function createParticles() {
+            const colors = ['#ff0844', '#ff8c00', '#40e0d0', '#ff1493', '#667eea'];
+            for (let i = 0; i < 5; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = '✨';
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.top = Math.random() * window.innerHeight + 'px';
+                particle.style.fontSize = Math.random() * 20 + 10 + 'px';
+                particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'particle';
+            confetti.textContent = ['🎉', '🎊', '🎈', '⭐', '💫'][Math.floor(Math.random() * 5)];
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = '-50px';
+            confetti.style.fontSize = Math.random() * 30 + 20 + 'px';
+            confetti.style.animation = `fall ${Math.random() * 2 + 2}s linear`;
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    to {
+                        transform: translateY(${window.innerHeight + 100}px) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 2500);
+        }
+
+        function createFloatingShapes() {
+            const container = document.getElementById('floatingShapes');
+            const shapes = [
+                { size: 200, delay: 0 },
+                { size: 300, delay: 2 },
+                { size: 150, delay: 4 },
+                { size: 250, delay: 6 }
+            ];
+
+            shapes.forEach(shape => {
+                const circle = document.createElement('div');
+                circle.className = 'shape circle';
+                circle.style.width = shape.size + 'px';
+                circle.style.height = shape.size + 'px';
+                circle.style.left = Math.random() * 100 + '%';
+                circle.style.top = Math.random() * 100 + '%';
+                circle.style.animationDelay = shape.delay + 's';
+                circle.style.backgroundColor = ['rgba(255,0,0,0.5)', 'rgba(0,255,0,0.5)', 'rgba(0,0,255,0.5)', 'rgba(255,255,0,0.5)'][Math.floor(Math.random() * 4)];
+                container.appendChild(circle);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingShapes();
+            changeTagline();
+        });
+
+        // Add keyboard interaction
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ') {
+                e.preventDefault();
+                celebrate();
+            }
+        });
+
+        // Add click anywhere to celebrate (less intrusive - only on elements)
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

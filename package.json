@@ -1,0 +1,21 @@
+{
+  "name": "fun-landing-page",
+  "version": "1.0.0",
+  "description": "A fun and interactive random landing page",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "landing-page",
+    "interactive",
+    "fun"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {}
+}
